@@ -1,0 +1,7 @@
+<resources>
+    <string name="navigation_dashboard">Inicio</string>
+    <string name="navigation_pairing">Dispositivos</string>
+    <string name="navigation_apps">Aplicaciones</string>
+    <string name="navigation_settings">Ajustes</string>
+    <string name="pairing_pin_label">PIN de 4 dígitos</string>
+</resources>

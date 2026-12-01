@@ -1,0 +1,7 @@
+<resources>
+    <string name="navigation_dashboard">首页</string>
+    <string name="navigation_pairing">设备</string>
+    <string name="navigation_apps">应用</string>
+    <string name="navigation_settings">设置</string>
+    <string name="pairing_pin_label">4 位配对码</string>
+</resources>

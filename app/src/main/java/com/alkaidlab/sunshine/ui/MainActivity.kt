@@ -1,5 +1,7 @@
 package com.alkaidlab.sunshine.ui
 
+import androidx.compose.ui.res.stringResource
+import com.alkaidlab.sunshine.R
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -40,11 +42,11 @@ import com.alkaidlab.sunshine.ui.theme.*
 import com.alkaidlab.sunshine.ui.viewmodel.SunshineViewModel
 import rikka.shizuku.Shizuku
 
-enum class NavigationTab(val title: String, val icon: ImageVector) {
-    DASHBOARD("首页", Icons.Default.Dashboard),
-    PAIRING("设备", Icons.Default.VpnKey),
-    APPS("应用", Icons.Default.Apps),
-    SETTINGS("设置", Icons.Default.Tune)
+enum class NavigationTab(val titleRes: Int, val icon: ImageVector) {
+    DASHBOARD(R.string.navigation_dashboard, Icons.Default.Dashboard),
+    PAIRING(R.string.navigation_pairing, Icons.Default.VpnKey),
+    APPS(R.string.navigation_apps, Icons.Default.Apps),
+    SETTINGS(R.string.navigation_settings, Icons.Default.Tune)
 }
 
 class MainActivity : ComponentActivity() {
@@ -273,7 +275,7 @@ fun MainContent(
             if (!wide) NavigationBar(containerColor = CardBg, tonalElevation = 0.dp) {
                 NavigationTab.values().forEach { tab ->
                     NavigationBarItem(selected = selectedTab == tab, onClick = { selectedTab = tab; settingsPage = "settings" },
-                        icon = { Icon(tab.icon, null) }, label = { Text(tab.title) },
+                        icon = { Icon(tab.icon, null) }, label = { Text(stringResource(tab.titleRes)) },
                         colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             selectedTextColor = PrimaryCyan, indicatorColor = MaterialTheme.colorScheme.primaryContainer,
@@ -286,7 +288,7 @@ fun MainContent(
                     Spacer(Modifier.height(24.dp))
                     NavigationTab.values().forEach { tab ->
                         NavigationRailItem(selected = selectedTab == tab, onClick = { selectedTab = tab; settingsPage = "settings" },
-                            icon = { Icon(tab.icon, null) }, label = { Text(tab.title) },
+                            icon = { Icon(tab.icon, null) }, label = { Text(stringResource(tab.titleRes)) },
                             modifier = Modifier.padding(vertical = 4.dp))
                     }
                 }

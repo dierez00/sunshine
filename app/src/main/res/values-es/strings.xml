@@ -1,0 +1,3 @@
+<resources>
+    <string name="controller_navigation_description">Permite seleccionar controles, confirmar y navegar por los menús con un mando, mostrando el foco y un menú radial con los gatillos. Se inicia y se detiene con el servicio de Sunshine; no filtra el teclado ni sustituye otros servicios de accesibilidad.</string>
+</resources>
